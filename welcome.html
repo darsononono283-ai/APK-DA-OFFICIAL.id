@@ -43,6 +43,127 @@ h1{color:#171717!important;text-shadow:3px 3px 0 #ffe65a!important}h1 span{color
 .footer{color:#555!important}
 </style>
 
+
+<style id="da-official-button-effect">
+
+/* DA•OFFICIAL BUTTON EFFECT: comic 3D press + touch ripple + shine */
+@keyframes daButtonFx {
+  0% { opacity: .75; transform: scale(.15); }
+  65% { opacity: .35; }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes daButtonShine {
+  0% { opacity: 0; transform: translateX(-130%) skewX(-20deg); }
+  25% { opacity: .7; }
+  100% { opacity: 0; transform: translateX(220%) skewX(-20deg); }
+}
+button,
+input[type="button"],
+input[type="submit"],
+.action,
+.top-link,
+.back,
+.back-btn,
+.download-btn,
+.review-helpful,
+.review-rating-picker button,
+.rating-stars button,
+.social-link,
+.tab-btn,
+.chip,
+.view-btn,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .2s cubic-bezier(.2,.8,.2,1),
+              box-shadow .2s ease, filter .2s ease;
+  transform-origin: center;
+}
+button:not(:disabled):hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+.action:hover,
+.top-link:hover,
+.back:hover,
+.back-btn:hover,
+.download-btn:hover,
+.review-helpful:hover,
+.review-rating-picker button:hover,
+.rating-stars button:hover,
+.social-link:hover,
+.tab-btn:hover,
+.chip:hover,
+.view-btn:hover,
+[role="button"]:hover {
+  filter: brightness(1.08) saturate(1.08);
+}
+button:not(:disabled):active,
+input[type="button"]:active,
+input[type="submit"]:active,
+.action:active,
+.top-link:active,
+.back:active,
+.back-btn:active,
+.download-btn:active,
+.review-helpful:active,
+.review-rating-picker button:active,
+.rating-stars button:active,
+.social-link:active,
+.tab-btn:active,
+.chip:active,
+.view-btn:active,
+[role="button"]:active {
+  transform: translateY(3px) scale(.965) !important;
+  filter: brightness(.96);
+}
+.da-button-fx {
+  position: absolute !important;
+  z-index: 20 !important;
+  display: block !important;
+  width: 22px;
+  height: 22px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(circle, rgba(255,255,255,.78) 0 5%, rgba(255,255,255,.3) 22%, transparent 70%);
+  box-shadow: 0 0 18px rgba(255,255,255,.28);
+  animation: daButtonFx .58s ease-out forwards;
+}
+.da-button-fx::after {
+  content: "";
+  position: absolute;
+  top: -80%;
+  bottom: -80%;
+  left: -20%;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.62), transparent);
+  animation: daButtonShine .58s ease-out forwards;
+}
+button:focus-visible,
+.action:focus-visible,
+.top-link:focus-visible,
+.back:focus-visible,
+.back-btn:focus-visible,
+.download-btn:focus-visible,
+.tab-btn:focus-visible,
+.chip:focus-visible,
+.view-btn:focus-visible {
+  outline: 3px solid #52d9ff;
+  outline-offset: 3px;
+}
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed !important;
+  filter: grayscale(.25) opacity(.65);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+  .da-button-fx { display: none !important; }
+}
+
+</style>
 </head>
 <body>
   <main class="welcome">
@@ -67,5 +188,49 @@ h1{color:#171717!important;text-shadow:3px 3px 0 #ffe65a!important}h1 span{color
     </section>
   </main>
   <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+<script id="da-official-button-effect-script">
+
+/* Delegated touch/click effect. Also works on buttons created dynamically. */
+(() => {
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  const selector = [
+    'button:not(:disabled)',
+    'input[type="button"]:not(:disabled)',
+    'input[type="submit"]:not(:disabled)',
+    '.action', '.top-link', '.back', '.back-btn', '.download-btn',
+    '.review-helpful', '.review-rating-picker button',
+    '.rating-stars button', '.social-link', '.tab-btn', '.chip',
+    '.view-btn', '[role="button"]'
+  ].join(',');
+
+  document.addEventListener('pointerdown', event => {
+    const button = event.target.closest(selector);
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
+
+    const rect = button.getBoundingClientRect();
+    const fx = document.createElement('span');
+    const diameter = Math.max(rect.width, rect.height) * 1.55;
+
+    fx.className = 'da-button-fx';
+    fx.setAttribute('aria-hidden', 'true');
+    fx.style.width = diameter + 'px';
+    fx.style.height = diameter + 'px';
+    fx.style.left = (event.clientX - rect.left - diameter / 2) + 'px';
+    fx.style.top = (event.clientY - rect.top - diameter / 2) + 'px';
+
+    const currentPosition = getComputedStyle(button).position;
+    if (currentPosition === 'static') button.style.position = 'relative';
+    button.appendChild(fx);
+
+    fx.addEventListener('animationend', () => fx.remove(), { once: true });
+    window.setTimeout(() => fx.remove(), 750);
+  }, { passive: true });
+})();
+
+</script>
 </body>
 </html>
