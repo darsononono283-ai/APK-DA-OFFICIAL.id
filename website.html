@@ -276,11 +276,137 @@ button:disabled,
 }
 
 </style>
+
+<style id="da-comic-playstore-list">
+/* Susunan daftar ala Play Store, dengan kulit Comic 3D DA•OFFICIAL tetap utuh. */
+.app-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:13px!important;
+}
+.app-card{
+  display:grid!important;
+  grid-template-columns:76px minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:13px!important;
+  padding:14px!important;
+  border:3px solid #171717!important;
+  border-radius:16px!important;
+  background:#fffdf3!important;
+  box-shadow:5px 5px 0 #171717!important;
+  overflow:hidden;
+}
+.app-card:hover{
+  transform:translate(-2px,-2px)!important;
+  box-shadow:8px 8px 0 #171717!important;
+}
+.app-icon{
+  display:block;
+  width:76px!important;
+  height:76px!important;
+  flex:0 0 76px!important;
+  grid-column:1;
+  grid-row:1;
+  border:3px solid #171717!important;
+  border-radius:14px!important;
+  object-fit:cover;
+  box-shadow:3px 3px 0 rgba(23,23,23,.22);
+}
+.app-content{min-width:0;grid-column:2;grid-row:1}
+.app-head{display:block!important;min-width:0}
+.app-heading{min-width:0}
+.app-name{
+  margin:0!important;
+  color:#171717!important;
+  font-size:clamp(14px,3.7vw,18px)!important;
+  line-height:1.3!important;
+  font-weight:900!important;
+  overflow-wrap:anywhere;
+}
+.app-category{
+  display:inline-flex!important;
+  align-items:center;
+  margin-top:5px!important;
+  padding:3px 8px!important;
+  background:#52d9ff!important;
+  color:#171717!important;
+  border:2px solid #171717!important;
+  border-radius:7px!important;
+  font-size:10px!important;
+  font-weight:900!important;
+}
+.featured-badge{
+  margin:5px 0 0 5px!important;
+  border:2px solid #171717!important;
+  border-radius:7px!important;
+  background:#ffe65a!important;
+  color:#171717!important;
+  box-shadow:2px 2px 0 #171717;
+}
+.app-description{
+  min-height:0!important;
+  margin:7px 0 7px!important;
+  color:#555!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+  -webkit-line-clamp:2;
+}
+.app-meta{
+  display:flex!important;
+  align-items:center;
+  gap:7px!important;
+  margin:0 0 9px!important;
+  color:#333!important;
+  font-size:11px!important;
+  font-weight:800!important;
+}
+.app-meta span{min-width:0;overflow-wrap:anywhere}
+.app-meta i{color:#e33b35}
+.app-actions{
+  display:flex!important;
+  flex-wrap:wrap;
+  gap:6px!important;
+}
+.app-actions .action{
+  flex:0 0 auto;
+  min-height:31px;
+  padding:6px 9px!important;
+  border:2px solid #171717!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  color:#171717!important;
+  box-shadow:2px 2px 0 #171717!important;
+  font-size:10px!important;
+}
+.app-actions .action.primary{
+  background:#f0443e!important;
+  color:#fff!important;
+  box-shadow:3px 3px 0 #171717!important;
+}
+.app-actions .action.favorite.is-active{
+  background:#ffe0e0!important;
+  color:#b20d1b!important;
+}
+@media(max-width:420px){
+  .app-card{grid-template-columns:64px minmax(0,1fr)!important;gap:10px!important;padding:11px!important}
+  .app-icon{width:64px!important;height:64px!important}
+  .app-actions .action{padding:6px 7px!important;font-size:9px!important}
+}
+@media(min-width:650px){
+  .app-grid{grid-template-columns:minmax(0,1fr)!important}
+  .app-card{grid-template-columns:82px minmax(0,1fr)!important;padding:16px!important}
+  .app-icon{width:82px!important;height:82px!important}
+  .app-name{font-size:19px!important}
+  .app-description{font-size:13px!important}
+}
+</style>
+
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="./index.html"><span class="brand-mark">DA</span><span>APK DA•OFFICIAL<small>ANDROID DOWNLOAD CENTER</small></span></a>
+      <a class="top-link" href="./bantuan.html"><i class="bi bi-life-preserver"></i> Bantuan</a>
     </div>
   </header>
 
@@ -401,13 +527,16 @@ button:disabled,
         const favorite = getFavorites().includes(id);
         const featuredBadge = app.is_featured ? '<span class="featured-badge"><i class="bi bi-stars"></i> Pilihan Admin</span>' : '';
         return `<article class="app-card">
-          <div class="app-head"><img class="app-icon" src="${escapeHTML(icon)}" alt="Ikon ${name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/120x120/eaf2ff/2457a6?text=APK'"><div class="app-heading"><h3 class="app-name">${name}</h3><span class="app-category">${category}</span>${featuredBadge}</div></div>
-          <p class="app-description">${description}</p>
-          <div class="app-meta"><span>${version}</span><span>•</span><span>${size}</span></div>
-          <div class="app-actions">
-            <a class="action primary" href="detail.html?id=${encodeURIComponent(id)}"><i class="bi bi-info-circle"></i> Detail APK</a>
-            <button class="action" type="button" data-share="${escapeHTML(id)}"><i class="bi bi-share"></i> Bagikan</button>
-            <button class="action favorite ${favorite ? 'is-active' : ''}" type="button" data-favorite="${escapeHTML(id)}" aria-pressed="${favorite}"><i class="bi ${favorite ? 'bi-heart-fill' : 'bi-heart'}"></i> ${favorite ? 'Tersimpan' : 'Favorit'}</button>
+          <img class="app-icon" src="${escapeHTML(icon)}" alt="Ikon ${name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/120x120/eaf2ff/2457a6?text=APK'">
+          <div class="app-content">
+            <div class="app-head"><div class="app-heading"><h3 class="app-name">${name}</h3><span class="app-category">${category}</span>${featuredBadge}</div></div>
+            <p class="app-description">${description}</p>
+            <div class="app-meta"><span><i class="bi bi-box-seam"></i> ${version}</span><span>•</span><span><i class="bi bi-download"></i> ${size}</span></div>
+            <div class="app-actions">
+              <a class="action primary" href="detail.html?id=${encodeURIComponent(id)}"><i class="bi bi-info-circle"></i> Detail APK</a>
+              <button class="action" type="button" data-share="${escapeHTML(id)}"><i class="bi bi-share"></i> Bagikan</button>
+              <button class="action favorite ${favorite ? 'is-active' : ''}" type="button" data-favorite="${escapeHTML(id)}" aria-pressed="${favorite}"><i class="bi ${favorite ? 'bi-heart-fill' : 'bi-heart'}"></i> ${favorite ? 'Tersimpan' : 'Favorit'}</button>
+            </div>
           </div>
         </article>`;
       }
